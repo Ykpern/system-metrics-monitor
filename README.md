@@ -8,20 +8,29 @@ CPU utilization is a ratio over time, so different interval lengths affect aggre
 
 The core model divides CPU-time delta by wall-time delta, reports individual intervals and a weighted total. An independent trend estimator calculates an exponential moving average using a fixed coefficient and counts threshold saturation intervals.
 
+### Weighted CPU utilization and smoothing
+
+The trend estimator integrates CPU and wall deltas while independently calculating exponentially smoothed interval utilization.
+
 ```mermaid
 flowchart TD
-    A["CPU and wall-clock deltas"]
-    B["Calculate utilization metrics"]
-    C["Smooth and classify saturation"]
-    D["Load trend report"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    START["Initialize CPU and wall totals"] --> A
+    A["CPU and wall-time interval"] --> B{"Wall positive and CPU nonnegative?"}
+    B -->|No| X["Reject invalid interval"]
+    B -->|Yes| C["Calculate interval utilization"]
+    C --> D["Accumulate CPU and wall deltas"]
+    C --> E{"First sample?"}
+    E -->|Yes| F["Initialize moving average"]
+    E -->|No| G["Blend 40 percent current with previous average"]
+    F --> H["Check saturation threshold"]
+    G --> H
+    H --> I["Append trend record"]
+    D --> J{"More intervals?"}
+    I --> J
+    J -->|Yes| A
+    J -->|No| K["Compute weighted utilization from cumulative deltas"]
+    K --> L["Trend and saturation totals"]
 ```
-
-The two branches use the same input. `utilization_trends.py` contributes its own findings to the report assembled by `metrics_report.py`, so the results can be inspected side by side.
 
 ## Getting started
 
