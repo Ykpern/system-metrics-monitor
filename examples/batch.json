@@ -1,0 +1,38 @@
+[
+  {
+    "id": "baseline",
+    "scenario": {
+      "threshold": 70,
+      "intervals": [
+        {
+          "id": "a",
+          "cpu_delta": 1,
+          "wall_delta": 2
+        },
+        {
+          "id": "b",
+          "cpu_delta": 3,
+          "wall_delta": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "repeat",
+    "scenario": {
+      "threshold": 70,
+      "intervals": [
+        {
+          "id": "a",
+          "cpu_delta": 1,
+          "wall_delta": 2
+        },
+        {
+          "id": "b",
+          "cpu_delta": 3,
+          "wall_delta": 4
+        }
+      ]
+    }
+  }
+]
